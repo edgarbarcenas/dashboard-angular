@@ -1,0 +1,15 @@
+{
+  "style": "css",
+  "packageManager": "npm",
+  "tailwind": {
+    "config": "tailwind.config.ts",
+    "css": "src/styles.css",
+    "baseColor": "neutral",
+    "cssVariables": true
+  },
+  "aliases": {
+    "components": "src/app/presentation/shared/components",
+    "utils": "src/app/presentation/shared/utils"
+  },
+  "iconLibrary": "lucide"
+}

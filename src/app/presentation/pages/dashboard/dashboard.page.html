@@ -1,0 +1,147 @@
+<div class="min-h-screen bg-gray-50">
+  <!-- Header -->
+  <header class="bg-white shadow-sm border-b">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <div class="flex items-center">
+          <h1 class="text-xl font-semibold text-gray-900">Dashboard</h1>
+        </div>
+        
+        <div class="flex items-center space-x-4">
+          @if (user()) {
+            <span class="text-sm text-gray-600">
+              Bienvenido, {{ user()?.name || user()?.email }}
+            </span>
+          }
+          
+          <app-button 
+            text="Cerrar Sesión"
+            variant="outline"
+            size="sm"
+            (clicked)="onLogout()">
+          </app-button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
+    <div class="px-4 py-6 sm:px-0">
+      <!-- Welcome Card -->
+      <div class="bg-white overflow-hidden shadow-sm rounded-lg mb-6">
+        <div class="px-6 py-4">
+          <h2 class="text-lg font-medium text-gray-900 mb-2">
+            ¡Bienvenido al Dashboard!
+          </h2>
+          <p class="text-gray-600">
+            Has iniciado sesión exitosamente. Esta es tu área de trabajo principal.
+          </p>
+        </div>
+      </div>
+
+      <!-- Stats Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
+        <div class="bg-white overflow-hidden shadow-sm rounded-lg">
+          <div class="px-6 py-4">
+            <div class="flex items-center">
+              <div class="flex-shrink-0">
+                <div class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center">
+                  <span class="text-white text-sm font-medium">U</span>
+                </div>
+              </div>
+              <div class="ml-4">
+                <p class="text-sm font-medium text-gray-600">Usuarios</p>
+                <p class="text-2xl font-semibold text-gray-900">1,234</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white overflow-hidden shadow-sm rounded-lg">
+          <div class="px-6 py-4">
+            <div class="flex items-center">
+              <div class="flex-shrink-0">
+                <div class="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center">
+                  <span class="text-white text-sm font-medium">V</span>
+                </div>
+              </div>
+              <div class="ml-4">
+                <p class="text-sm font-medium text-gray-600">Ventas</p>
+                <p class="text-2xl font-semibold text-gray-900">$12,345</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white overflow-hidden shadow-sm rounded-lg">
+          <div class="px-6 py-4">
+            <div class="flex items-center">
+              <div class="flex-shrink-0">
+                <div class="w-8 h-8 bg-yellow-500 rounded-full flex items-center justify-center">
+                  <span class="text-white text-sm font-medium">P</span>
+                </div>
+              </div>
+              <div class="ml-4">
+                <p class="text-sm font-medium text-gray-600">Productos</p>
+                <p class="text-2xl font-semibold text-gray-900">567</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white overflow-hidden shadow-sm rounded-lg">
+          <div class="px-6 py-4">
+            <div class="flex items-center">
+              <div class="flex-shrink-0">
+                <div class="w-8 h-8 bg-red-500 rounded-full flex items-center justify-center">
+                  <span class="text-white text-sm font-medium">O</span>
+                </div>
+              </div>
+              <div class="ml-4">
+                <p class="text-sm font-medium text-gray-600">Órdenes</p>
+                <p class="text-2xl font-semibold text-gray-900">89</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="bg-white overflow-hidden shadow-sm rounded-lg">
+        <div class="px-6 py-4">
+          <h3 class="text-lg font-medium text-gray-900 mb-4">Acciones Rápidas</h3>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <app-button 
+              text="Crear Usuario"
+              variant="primary"
+              size="sm"
+              [fullWidth]="true">
+            </app-button>
+            
+            <app-button 
+              text="Ver Reportes"
+              variant="secondary"
+              size="sm"
+              [fullWidth]="true">
+            </app-button>
+            
+            <app-button 
+              text="Configuración"
+              variant="outline"
+              size="sm"
+              [fullWidth]="true">
+            </app-button>
+            
+            <app-button 
+              text="Ayuda"
+              variant="ghost"
+              size="sm"
+              [fullWidth]="true">
+            </app-button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>

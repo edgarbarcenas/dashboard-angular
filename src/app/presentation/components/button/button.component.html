@@ -1,0 +1,16 @@
+<button [id]="id" [type]="type" [disabled]="disabled || loading" [class]="buttonClasses" (click)="handleClick($event)">
+    <!-- Spinner de carga -->
+    @if (loading) {
+    <div class="animate-spin h-4 w-4 border-2 border-current border-t-transparent rounded-full mr-2"></div>
+    }
+
+    <!-- Texto del botón -->
+    @if (text && !loading) {
+    <span>{{ text }}</span>
+    }
+
+    <!-- Contenido proyectado -->
+    @if (!text && !loading) {
+    <ng-content></ng-content>
+    }
+</button>
